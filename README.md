@@ -6,7 +6,7 @@ three stages: we added and attacked IPv6, built the VPNs, then designed the secu
 Group project (four people) for the Master's course **Practical Network Defense**, Sapienza University of Rome,
 A.Y. 2025/26.
 
-![Network topology](docs/img/topology.svg)
+![Network topology](docs/img/topology.pdf)
 
 ## 1. IPv6, and how to break it
 
