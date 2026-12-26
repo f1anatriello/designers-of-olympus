@@ -1,0 +1,29 @@
+// DNS hardening (part 3): recursion is allowed only for the internal networks,
+// so the resolver cannot be abused as a DNS-amplification reflector. The global
+// IPv6 prefix is shown as the RFC 3849 documentation prefix (2001:db8::/32).
+
+acl "acme_trusted" {
+    127.0.0.0/8;                 // localhost IPv4
+    ::1/128;                     // localhost IPv6
+    100.100.1.0/24;              // Internal Servers IPv4
+    2001:db8:1381::/64;          // Internal Servers IPv6
+    100.100.2.0/24;              // Clients network IPv4
+    2001:db8:1382::/64;          // Clients network IPv6
+    100.100.6.0/24;              // DMZ IPv4
+};
+
+options {
+    directory "/var/cache/bind";
+
+    listen-on-v6 { any; };
+
+    // Hide the BIND version string from reconnaissance
+    version "not currently available";
+
+    // Recursion only for the trusted networks above
+    recursion yes;
+    allow-recursion { acme_trusted; };
+
+    // Plain (non-recursive) queries from anyone
+    allow-query { any; };
+};

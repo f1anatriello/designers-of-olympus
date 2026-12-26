@@ -73,12 +73,17 @@ firewalls send their logs to Graylog.
 
 ![Graylog alarms during the ICMP flood](docs/img/graylog_flooding_alarm.png)
 
-## Also in this repository
+## What's in this repository
 
-[**Connecting two LANs with Linux**](guides/linux-lan-routing.md): a short guide I wrote to practise subnetting, static
-routes and troubleshooting with `iproute2`.
+| Path | Content |
+|---|---|
+| [`scripts/`](scripts) | The Scapy NDP / SLAAC attack demos from part 1, parameterised with documentation addresses |
+| [`configs/`](configs) | Hardened service configs: Apache, BIND, Squid, dnsmasq |
+| [`firewall/`](firewall) | The OPNsense rule sets of both firewalls, as documented in part 3 |
+| [`guides/`](guides) | [Connecting two LANs with Linux](guides/linux-lan-routing.md) — a short `iproute2` practice guide I wrote |
+| [`docs/`](docs) | Topology diagram and test screenshots |
 
-The full reports and configuration files are not published, because the course reuses its assignments.
+The full lab reports are not published, because the course reuses its assignments.
 
 ## Tools
 
