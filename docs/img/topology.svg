@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 560" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Network topology"><rect width="870" height="560" rx="12" fill="#ffffff"/>
+<polyline points="220,170 270,170 270,265 330,265" fill="none" stroke="#6b7280" stroke-width="2"/>
+<polyline points="220,390 270,390 270,295 330,295" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 5"/>
+<polyline points="405,248 405,180" fill="none" stroke="#6b7280" stroke-width="2"/>
+<polyline points="405,312 405,390" fill="none" stroke="#6b7280" stroke-width="2"/>
+<polyline points="480,280 620,280" fill="none" stroke="#15803d" stroke-width="5"/>
+<polyline points="695,248 695,180" fill="none" stroke="#6b7280" stroke-width="2"/>
+<polyline points="695,312 695,390" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="40" y="130" width="180" height="80" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/><text x="56" y="157" font-size="16" font-weight="600" fill="#1f2937">Internet</text><text x="56" y="176" font-size="13" fill="#4b5563">WAN</text>
+<rect x="40" y="335" width="180" height="130" rx="10" fill="#fef3e2" stroke="#b45309" stroke-width="1.5"/><text x="56" y="362" font-size="16" font-weight="600" fill="#1f2937">Remote users</text><text x="56" y="381" font-size="13" fill="#4b5563">four roles</text>
+<text x="56" y="407" font-size="14" fill="#1f2937">External, Standard</text>
+<text x="56" y="427" font-size="14" fill="#1f2937">Power, Admin</text>
+<rect x="290" y="50" width="230" height="130" rx="10" fill="#eaf2fb" stroke="#3b6ea5" stroke-width="1.5"/><text x="306" y="77" font-size="16" font-weight="600" fill="#1f2937">DMZ</text><text x="306" y="96" font-size="13" fill="#4b5563">100.100.6.0/24</text>
+<text x="306" y="122" font-size="14" fill="#1f2937">Web server (Apache)</text>
+<text x="306" y="142" font-size="14" fill="#1f2937">Proxy (Squid)</text>
+<rect x="290" y="390" width="230" height="130" rx="10" fill="#fdeeee" stroke="#b91c1c" stroke-width="1.5"/><text x="306" y="417" font-size="16" font-weight="600" fill="#1f2937">External services</text><text x="306" y="436" font-size="13" fill="#4b5563">100.100.4.0/24</text>
+<text x="306" y="462" font-size="14" fill="#1f2937">Vending machine (IoT)</text>
+<text x="306" y="482" font-size="14" fill="#1f2937">External client</text>
+<rect x="580" y="30" width="250" height="150" rx="10" fill="#ecf7ef" stroke="#15803d" stroke-width="1.5"/><text x="596" y="57" font-size="16" font-weight="600" fill="#1f2937">Internal servers</text><text x="596" y="76" font-size="13" fill="#4b5563">100.100.1.0/24</text>
+<text x="596" y="102" font-size="14" fill="#1f2937">DNS (BIND)</text>
+<text x="596" y="122" font-size="14" fill="#1f2937">Syslog, Graylog</text>
+<text x="596" y="142" font-size="14" fill="#1f2937">Greenbone</text>
+<rect x="580" y="390" width="250" height="130" rx="10" fill="#ecf7ef" stroke="#15803d" stroke-width="1.5"/><text x="596" y="417" font-size="16" font-weight="600" fill="#1f2937">Clients</text><text x="596" y="436" font-size="13" fill="#4b5563">100.100.2.0/24</text>
+<text x="596" y="462" font-size="14" fill="#1f2937">Workstations, Kali</text>
+<text x="596" y="482" font-size="14" fill="#1f2937">Arpwatch</text>
+<rect x="330" y="248" width="150" height="64" rx="10" fill="#1f3a5f"/><text x="405" y="276" font-size="16" font-weight="600" fill="#fff" text-anchor="middle">Main firewall</text><text x="405" y="296" font-size="13" fill="#d6e2f0" text-anchor="middle">OPNsense</text>
+<rect x="620" y="248" width="150" height="64" rx="10" fill="#1f3a5f"/><text x="695" y="276" font-size="16" font-weight="600" fill="#fff" text-anchor="middle">Internal firewall</text><text x="695" y="296" font-size="13" fill="#d6e2f0" text-anchor="middle">OPNsense</text>
+<text x="550" y="268" font-size="14" font-weight="600" fill="#15803d" text-anchor="middle">IPsec tunnel</text><text x="130" y="316" font-size="14" font-weight="600" fill="#b45309" text-anchor="middle">OpenVPN</text>
+</svg>
