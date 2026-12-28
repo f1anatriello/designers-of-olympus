@@ -38,7 +38,13 @@ a new user only needs a certificate for the right role.
 | Power | 1196 | ✗ | ✓ | ✓ | ✗ |
 | Admin | 1197 | ✓ | ✓ | ✓ | ✓ |
 
-We checked every row by connecting with each profile and pinging the four networks. Users authenticate with X.509
+We checked every row by connecting with each profile and pinging the four networks. Screenshots:
+[External](docs/testing/vpn/role_external.png) ·
+[Standard](docs/testing/vpn/role_standard.png) ·
+[Power](docs/testing/vpn/role_power.png) ·
+[Admin](docs/testing/vpn/role_admin.png).
+
+Users authenticate with X.509
 certificates issued by an internal certificate authority.
 
 **Between the firewalls: IPsec.** The link is treated as untrusted. IKEv2 with AES-256, SHA-256 and DH group 14, then ESP
@@ -46,6 +52,10 @@ in tunnel mode with AES-256-GCM. A capture on the link shows only encrypted pack
 protected networks:
 
 ![ESP packets captured between the two firewalls](docs/img/ipsec_esp_capture.png)
+
+The tunnel as seen by OPNsense: [phase 2 entries](docs/testing/vpn/ipsec_phase2.png),
+[security associations](docs/testing/vpn/ipsec_sad.png), [security policies](docs/testing/vpn/ipsec_spd.png).
+[Captures of the link](captures).
 
 ## 3. Security policy
 
@@ -62,12 +72,16 @@ firewalls send their logs to Graylog.
 
 ### Testing it
 
-| Test | Result |
-|---|---|
-| `nmap` on the first 1,000 TCP ports from outside | 999 filtered, only port 80 open |
-| `nmap` on the OpenVPN ports | `open\|filtered`: no answer without a valid certificate |
-| Packets from the clients network with the proxy's address forged as source | All dropped |
-| ICMP flood against the internal firewall | Peak of 13 Mbps, firewall still working, Graylog alarm raised and sent by email |
+| Test | Result | Evidence |
+|---|---|---|
+| Direct Internet access from a client | Blocked | [screenshot](docs/testing/policy/client_no_direct_internet.png) |
+| Client to the DMZ web server through the proxy | Allowed: the proxy opens the tunnel | [curl](docs/testing/policy/client_to_dmz_via_proxy.png) |
+| HTTPS web server from a client | Page served | [screenshot](docs/testing/policy/client_https_webserver.png) |
+| Vulnerability scanner to the clients network | Allowed, so it can scan | [ping](docs/testing/policy/scanner_reaches_clients.png) |
+| `nmap` on the first 1,000 TCP ports from outside | 999 filtered, only port 80 open | [screenshot](docs/testing/attacks/nmap_tcp_from_outside.png) |
+| `nmap` on the OpenVPN ports | `open\|filtered`: no answer without a valid certificate | [screenshot](docs/testing/attacks/nmap_openvpn_ports.png) |
+| Packets from the clients network with the proxy's address forged as source | All dropped | below |
+| ICMP flood against the internal firewall | Peak of 13 Mbps, firewall still working, Graylog alarm raised and sent by email | [traffic](docs/testing/attacks/flood_traffic.png), [email](docs/testing/attacks/flood_email_alert.png) |
 
 ![Spoofed packets dropped by the firewall](docs/img/spoofed_packets_dropped.png)
 
@@ -81,6 +95,7 @@ firewalls send their logs to Graylog.
 | [`configs/`](configs) | Hardened service configs: Apache, BIND, Squid, dnsmasq |
 | [`firewall/`](firewall) | The OPNsense rule sets of both firewalls, as documented in part 3 |
 | [`guides/`](guides) | [Connecting two LANs with Linux](guides/linux-lan-routing.md) — a short `iproute2` practice guide I wrote |
+| [`captures/`](captures) | [Packet captures](captures/README.md) of the NDP attacks and of the IPsec link |
 | [`docs/`](docs) | Topology diagram and test screenshots |
 
 The full lab reports are not published, because the course reuses its assignments.
